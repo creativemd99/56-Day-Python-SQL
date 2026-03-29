@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>56-Day Python + SQL Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f12;
+    --bg2: #13161b;
+    --bg3: #1a1e25;
+    --bg4: #21262f;
+    --border: #2a2f3a;
+    --border2: #363d4a;
+    --text: #e8eaf0;
+    --text2: #8b92a5;
+    --text3: #555e72;
+    --green: #3dd68c;
+    --green-dim: #1a4a34;
+    --blue: #5b9cf6;
+    --blue-dim: #1a2d52;
+    --amber: #f5a623;
+    --amber-dim: #3d2a0a;
+    --coral: #f0673d;
+    --coral-dim: #3d1a0d;
+    --purple: #a78bfa;
+    --purple-dim: #2a1f4a;
+    --teal: #22d3ee;
+    --teal-dim: #0a3040;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* BG grid pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    margin-bottom: 2.5rem;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .title-block {}
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span { color: var(--green); }
+
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 8px;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-bottom: 1.75rem;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--amber));
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* ── PHASE FILTERS ── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
+
+  .filter-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-bg);
+    color: var(--accent-color);
+  }
+
+  .filter-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── PHASE SECTIONS ── */
+  .phase-section { margin-bottom: 2.5rem; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .phase-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.05em;
+  }
+
+  .phase-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .phase-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* ── DAY GRID ── */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 10px;
+  }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .day-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--ph-color);
+    opacity: 0.7;
+  }
+
+  .day-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .day-card.done {
+    background: var(--bg);
+    border-color: var(--green-dim);
+    opacity: 0.75;
+  }
+
+  .day-card.done::after {
+    background: var(--green);
+  }
+
+  .day-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 500;
+  }
+
+  .day-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .day-card.done .day-check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-svg { display: none; }
+  .day-card.done .check-svg { display: block; }
+
+  .day-topic {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+
+  .day-task {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+
+  .day-task::before { content: '→ '; color: var(--ph-color); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    animation: modal-in 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-day-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .modal-close:hover { background: var(--bg4); color: var(--text); }
+
+  .modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .modal-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .modal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.45;
+  }
+
+  .modal-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--modal-accent);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .modal-task-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--modal-accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .modal-task-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #0d1a12;
+  }
+
+  .btn-primary:hover { background: #4ee89e; }
+
+  .btn-secondary {
+    background: var(--bg3);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { background: var(--bg4); color: var(--text); }
+
+  .btn-undo {
+    background: var(--coral-dim);
+    color: var(--coral);
+    border: 1px solid var(--coral);
+  }
+
+  .btn-undo:hover { background: #5a2010; }
+
+  /* ── EMPTY STATE ── */
+  .empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .reset-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text3);
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .reset-btn:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-dim); }
+
+  /* Phase color vars */
+  .ph-green  { --ph-color: #3dd68c; }
+  .ph-purple { --ph-color: #a78bfa; }
+  .ph-amber  { --ph-color: #f5a623; }
+  .ph-coral  { --ph-color: #f0673d; }
+  .ph-teal   { --ph-color: #22d3ee; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="title-block">
+        <div class="badge"><span class="badge-dot"></span> active roadmap</div>
+        <h1>56-Day <span>Python</span> + SQL</h1>
+        <div class="subtitle">$ python roadmap.py --stack=flask,django --track-progress</div>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-done">0</span>
+          <span class="stat-label">done</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-left">56</span>
+          <span class="stat-label">left</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-streak">0</span>
+          <span class="stat-label">streak</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-pct">0%</span>
+          <span class="stat-label">complete</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">overall progress</span>
+        <span class="progress-label" id="progress-label-right">0 / 56 days</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button class="filter-btn active" style="--accent-color:#8b92a5;--accent-bg:#21262f;" onclick="filterPhase('all', this)">
+        <span class="filter-dot" style="background:#555e72"></span>all phases
+      </button>
+      <button class="filter-btn" style="--accent-color:#3dd68c;--accent-bg:#1a4a34;" onclick="filterPhase('green', this)">
+        <span class="filter-dot" style="background:#3dd68c"></span>python basics
+      </button>
+      <button class="filter-btn" style="--accent-color:#a78bfa;--accent-bg:#2a1f4a;" onclick="filterPhase('purple', this)">
+        <span class="filter-dot" style="background:#a78bfa"></span>python advanced
+      </button>
+      <button class="filter-btn" style="--accent-color:#f5a623;--accent-bg:#3d2a0a;" onclick="filterPhase('amber', this)">
+        <span class="filter-dot" style="background:#f5a623"></span>sql
+      </button>
+      <button class="filter-btn" style="--accent-color:#f0673d;--accent-bg:#3d1a0d;" onclick="filterPhase('coral', this)">
+        <span class="filter-dot" style="background:#f0673d"></span>flask + db
+      </button>
+      <button class="filter-btn" style="--accent-color:#22d3ee;--accent-bg:#0a3040;" onclick="filterPhase('teal', this)">
+        <span class="filter-dot" style="background:#22d3ee"></span>django + projects
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content"></div>
+
+  <div class="footer">
+    <span class="footer-text">progress saved locally in your browser · click any card to view topics</span>
+    <button class="reset-btn" onclick="resetAll()">reset progress</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-day-num" id="m-daynum"></div>
+        <div class="modal-title" id="m-title"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-section-label">📚 what you'll learn</div>
+        <ul class="modal-list" id="m-learn"></ul>
+      </div>
+      <div>
+        <div class="modal-section-label">🛠 practice</div>
+        <ul class="modal-list" id="m-practice"></ul>
+      </div>
+      <div>
+        <div class="modal-section-label">🎯 daily task</div>
+        <div class="modal-task-box">
+          <span class="modal-task-icon">⚡</span>
+          <span id="m-task"></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModalDirect()">close</button>
+      <button class="btn btn-primary" id="m-toggle-btn" onclick="toggleFromModal()">mark complete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PHASES = [
+  { id: 'green',  label: 'Phase 1 · Python Basics',             days: 'Days 1–14',  tagBg: '#1a4a34',  tagColor: '#3dd68c' },
+  { id: 'purple', label: 'Phase 2 · Python Advanced + Flask',   days: 'Days 15–28', tagBg: '#2a1f4a',  tagColor: '#a78bfa' },
+  { id: 'amber',  label: 'Phase 3 · SQL Fundamentals',          days: 'Days 29–46', tagBg: '#3d2a0a',  tagColor: '#f5a623' },
+  { id: 'coral',  label: 'Phase 4 · Flask & Django + DB',       days: 'Days 47–54', tagBg: '#3d1a0d',  tagColor: '#f0673d' },
+  { id: 'teal',   label: 'Phase 5 · Projects & Analytics',      days: 'Days 55–56', tagBg: '#0a3040',  tagColor: '#22d3ee' },
+];
+
+const DAYS = [
+  // PHASE 1 — Python Basics (green)
+  { d:1,  ph:'green',  topic:'Setup & first script',  task:'CLI greeting app',      learn:['Install Python & VS Code','Run your first .py script','Understand execution flow','Use print() for output','Capture input() from user'],  practice:['Run scripts from terminal','Take and display user input'] },
+  { d:2,  ph:'green',  topic:'Variables & types',     task:'Simple calculator',     learn:['Declare variables','String, int, float, bool types','Type casting with int(), str(), float()','Arithmetic operations','f-strings for formatting'],  practice:['Convert between types','Do arithmetic on user inputs'] },
+  { d:3,  ph:'green',  topic:'Operators',             task:'Number analyzer',       learn:['Arithmetic operators: +, -, *, /, //, %, **','Comparison operators: ==, !=, <, >, <=, >=','Logical operators: and, or, not','Operator precedence','Boolean expressions'],  practice:['Check if number is even/odd','Compare multiple values'] },
+  { d:4,  ph:'green',  topic:'Conditionals',          task:'Decision engine',       learn:['if / elif / else structure','Nested conditionals','Ternary expression','Truthy and falsy values','Short-circuit evaluation'],  practice:['Build a grade calculator','Chain multiple elif conditions'] },
+  { d:5,  ph:'green',  topic:'For loops',             task:'Multiplication table',  learn:['for loop syntax','range(start, stop, step)','Iterating over strings and lists','enumerate() for index + value','Nested for loops'],  practice:['Sum 1–100 with a loop','Print patterns with nested loops'] },
+  { d:6,  ph:'green',  topic:'While loops',           task:'Password retry logic',  learn:['while loop syntax','break to exit loop early','continue to skip iteration','Infinite loops & how to avoid them','Loop with counter variable'],  practice:['Loop until valid input','Limit retry attempts'] },
+  { d:7,  ph:'green',  topic:'Functions basics',      task:'Refactor calculator',   learn:['def keyword & function structure','Calling functions','Parameters vs arguments','return statement','Scope: local vs global variables'],  practice:['Write pure functions','Refactor repeated code into functions'] },
+  { d:8,  ph:'green',  topic:'Args & kwargs',         task:'Reusable utils',        learn:['Positional arguments','Keyword arguments','Default parameter values','*args for variable positional args','**kwargs for variable keyword args'],  practice:['Build flexible utility functions','Handle optional parameters'] },
+  { d:9,  ph:'green',  topic:'Lists',                 task:'List processor',        learn:['Create & access lists','Indexing: list[0], list[-1]','Slicing: list[1:4]','Nested lists','len(), min(), max(), sum()'],  practice:['Access elements by index','Slice sub-lists'] },
+  { d:10, ph:'green',  topic:'List methods',          task:'List manager CLI',      learn:['append() & extend()','insert() & remove()','pop() & del','sort() & reverse()','index() & count()'],  practice:['Build a menu-driven list app','Sort and search a list'] },
+  { d:11, ph:'green',  topic:'Tuples & sets',         task:'Deduplicate list',      learn:['Tuple: ordered, immutable','Set: unordered, unique values','Set operations: union, intersection, difference','When to use tuple vs list','Converting between types'],  practice:['Remove duplicates using set()','Unpack tuples'] },
+  { d:12, ph:'green',  topic:'Dictionaries',          task:'User dictionary',       learn:['Create dict with {}','Access values with dict[key]','Add, update, delete keys','in operator for key lookup','Nested dictionaries'],  practice:['Store and retrieve user data','CRUD operations on a dict'] },
+  { d:13, ph:'green',  topic:'Dict methods',          task:'Config parser',         learn:['.keys(), .values(), .items()','dict.get(key, default)','dict.update()','dict.pop()','Iterating over dict items'],  practice:['Loop through key-value pairs','Safely get missing keys with get()'] },
+  { d:14, ph:'green',  topic:'String methods',        task:'Text cleaner',          learn:['.strip(), .lower(), .upper()','  .split() & .join()','  .replace() & .find()','  .startswith() & .endswith()','  String formatting with f-strings'],  practice:['Clean and normalize user text','Split sentences into words'] },
+
+  // PHASE 2 — Python Advanced + Flask (purple)
+  { d:15, ph:'purple', topic:'File I/O',              task:'Log writer',            learn:['open() with modes: r, w, a, x','Read with .read() and .readlines()','Write with .write()','with statement for safe closing','Working with file paths'],  practice:['Read a text file line by line','Append logs to a file'] },
+  { d:16, ph:'purple', topic:'Exception handling',   task:'Safe division',         learn:['try / except blocks','Catching specific exceptions','else and finally clauses','Raising exceptions with raise','Common exceptions: ValueError, TypeError, ZeroDivisionError'],  practice:['Handle invalid user input','Wrap risky code safely'] },
+  { d:17, ph:'purple', topic:'List comprehensions',  task:'Filter evens',          learn:['Basic list comprehension syntax','Filtering with if condition','Nested comprehensions','Dict & set comprehensions','When to prefer comprehension vs loop'],  practice:['Transform a list in one line','Filter values with conditions'] },
+  { d:18, ph:'purple', topic:'Lambda / map / filter',task:'Transform dataset',     learn:['lambda: anonymous functions','map() to apply function to iterable','filter() to select elements','sorted() with key= argument','Combining map + filter'],  practice:['Apply transformation with map()','Filter data with filter()'] },
+  { d:19, ph:'purple', topic:'OOP: class & init',    task:'User class',            learn:['class keyword','__init__() constructor','self parameter','Instance attributes','Creating objects (instances)'],  practice:['Define a class with attributes','Instantiate and inspect objects'] },
+  { d:20, ph:'purple', topic:'OOP: methods & str',   task:'Product class',         learn:['Instance methods','__str__() for string representation','__repr__() for debugging','Method chaining','Class attributes vs instance attributes'],  practice:['Add methods to a class','Print objects with __str__'] },
+  { d:21, ph:'purple', topic:'Inheritance',          task:'Admin user',            learn:['Extend a class with class Child(Parent)','super() to call parent methods','Method overriding','isinstance() & issubclass()','Multi-level inheritance'],  practice:['Inherit from User to make AdminUser','Override a parent method'] },
+  { d:22, ph:'purple', topic:'Polymorphism',         task:'Shape area',            learn:['Same method, different behavior','Method overriding in subclasses','Duck typing in Python','Practical polymorphism patterns','Abstract base classes (ABCs)'],  practice:['Create Shape subclasses with .area()','Call same method on different objects'] },
+  { d:23, ph:'purple', topic:'Decorators',           task:'Timing decorator',      learn:['Functions as first-class objects','Closures','@decorator syntax','Writing a custom decorator','functools.wraps to preserve metadata'],  practice:['Measure function execution time','Log calls with a decorator'] },
+  { d:24, ph:'purple', topic:'Generators',           task:'Stream numbers',        learn:['yield keyword vs return','Generator functions','Generator expressions','Lazy evaluation & memory efficiency','next() and for loop with generators'],  practice:['Build a number range generator','Stream large data lazily'] },
+  { d:25, ph:'purple', topic:'JSON handling',        task:'API response parse',    learn:['import json','json.loads() — parse string to dict','json.dumps() — dict to string','json.load() / json.dump() for files','Pretty-printing with indent='],  practice:['Parse a JSON API response','Serialize Python data to JSON'] },
+  { d:26, ph:'purple', topic:'Requests library',     task:'Fetch users',           learn:['pip install requests','requests.get(url)','Response status codes','response.json() to parse data','Passing params and headers'],  practice:['Fetch data from a public API','Handle API errors gracefully'] },
+  { d:27, ph:'purple', topic:'Flask basics',         task:'Hello API',             learn:['pip install flask','from flask import Flask','@app.route() decorator','Running the dev server','Returning JSON with jsonify()'],  practice:['Create your first Flask app','Define multiple routes'] },
+  { d:28, ph:'purple', topic:'Flask CRUD API',       task:'User API',              learn:['GET and POST methods','request.json to read body','In-memory data store','Status codes: 200, 201, 404','Organizing routes cleanly'],  practice:['Build GET /users endpoint','Build POST /users endpoint'] },
+
+  // PHASE 3 — SQL (amber)
+  { d:29, ph:'amber',  topic:'DB setup & tables',    task:'User table',            learn:['Relational database concepts','SQLite for local dev','CREATE TABLE syntax','Data types: TEXT, INTEGER, REAL, BLOB','NULL vs NOT NULL'],  practice:['Create a database file','Define a users table'] },
+  { d:30, ph:'amber',  topic:'SELECT basics',        task:'List users',            learn:['SELECT * FROM table','SELECT specific columns','Column aliasing with AS','DISTINCT to remove duplicates','Commenting SQL'],  practice:['Fetch all rows from a table','Select specific columns only'] },
+  { d:31, ph:'amber',  topic:'WHERE clause',         task:'Active users',          learn:['WHERE to filter rows','AND / OR / NOT operators','BETWEEN for ranges','IN for list matching','LIKE for pattern matching with %'],  practice:['Filter active users','Search by partial name'] },
+  { d:32, ph:'amber',  topic:'INSERT / UPDATE',      task:'Update user',           learn:['INSERT INTO table VALUES','INSERT with specific columns','UPDATE table SET col = val','UPDATE with WHERE condition','Avoiding full-table updates'],  practice:['Insert new user records','Update specific fields safely'] },
+  { d:33, ph:'amber',  topic:'DELETE',               task:'Delete user',           learn:['DELETE FROM table WHERE','Soft delete pattern (is_active flag)','Truncate vs Delete','Cascade deletes','Safety: always use WHERE'],  practice:['Delete a specific row','Implement soft delete pattern'] },
+  { d:34, ph:'amber',  topic:'ORDER BY & LIMIT',     task:'Top users',             learn:['ORDER BY col ASC / DESC','LIMIT to cap result count','OFFSET for pagination','Ordering by multiple columns','NULL ordering behavior'],  practice:['Sort users by signup date','Paginate results with LIMIT + OFFSET'] },
+  { d:35, ph:'amber',  topic:'Aggregates',           task:'Sales sum',             learn:['COUNT(*) and COUNT(col)','SUM() and AVG()','MIN() and MAX()','ROUND() for precision','Aggregate with WHERE filter'],  practice:['Count total users','Sum all sales amounts'] },
+  { d:36, ph:'amber',  topic:'GROUP BY',             task:'Sales per user',        learn:['GROUP BY one or more columns','Aggregates per group','Grouping by multiple columns','NULL handling in groups','Common patterns: per-user counts'],  practice:['Count orders per user','Sum sales by category'] },
+  { d:37, ph:'amber',  topic:'HAVING',               task:'Top customers',         learn:['HAVING filters grouped results','WHERE vs HAVING distinction','HAVING with aggregate conditions','Combining WHERE and HAVING','Order of SQL clauses'],  practice:['Find users with 3+ orders','Filter groups by sum threshold'] },
+  { d:38, ph:'amber',  topic:'INNER JOIN',           task:'User-orders join',      learn:['JOIN syntax: ON condition','INNER JOIN keeps matching rows only','Joining on foreign keys','Table aliasing in joins','Multi-table joins'],  practice:['Join users and orders tables','Retrieve related data across tables'] },
+  { d:39, ph:'amber',  topic:'LEFT JOIN',            task:'Users without orders',  learn:['LEFT JOIN keeps all left rows','NULL in right side when no match','Finding missing relationships','RIGHT JOIN (and why LEFT is preferred)','Combining LEFT JOIN with WHERE IS NULL'],  practice:['Find users with no orders','Handle missing related records'] },
+  { d:40, ph:'amber',  topic:'Subqueries',           task:'Top spenders',          learn:['Subquery in WHERE clause','Subquery in FROM clause','Correlated subqueries','EXISTS and NOT EXISTS','Scalar subqueries'],  practice:['Find users above average spend','Use subquery in FROM as derived table'] },
+  { d:41, ph:'amber',  topic:'Indexes',              task:'Add index',             learn:['Why indexes speed up reads','CREATE INDEX syntax','Index on foreign keys','Composite indexes','Trade-off: read speed vs write overhead'],  practice:['Add index to users.email','Explain query plan before/after'] },
+  { d:42, ph:'amber',  topic:'Constraints',          task:'Relational schema',     learn:['PRIMARY KEY constraint','FOREIGN KEY and references','UNIQUE constraint','NOT NULL constraint','CHECK constraint for validation'],  practice:['Define PK/FK on orders table','Add UNIQUE to email column'] },
+  { d:43, ph:'amber',  topic:'CTEs',                 task:'Rewrite subquery as CTE', learn:['WITH clause syntax','Named intermediate results','Chaining multiple CTEs','Recursive CTEs (intro)','Readability vs subquery trade-offs'],  practice:['Rewrite a subquery with CTE','Build a multi-step CTE pipeline'] },
+  { d:44, ph:'amber',  topic:'Window functions',     task:'Rank users by spend',   learn:['OVER() clause','ROW_NUMBER(), RANK(), DENSE_RANK()','PARTITION BY within OVER','ORDER BY within OVER','LAG() and LEAD() for prev/next row'],  practice:['Rank users by total spend','Add running total with SUM OVER'] },
+  { d:45, ph:'amber',  topic:'Views',                task:'Sales view',            learn:['CREATE VIEW syntax','Querying a view like a table','Updatable vs read-only views','DROP VIEW','When to use views vs CTEs'],  practice:['Create a sales summary view','Query view in another query'] },
+  { d:46, ph:'amber',  topic:'Transactions',         task:'Safe balance update',   learn:['BEGIN / COMMIT / ROLLBACK','ACID properties overview','Savepoints','Handling errors inside transactions','When transactions are critical'],  practice:['Wrap multi-step update in transaction','Rollback on error'] },
+
+  // PHASE 4 — Flask + DB / Django (coral)
+  { d:47, ph:'coral',  topic:'Python DB connect',    task:'Connect to DB',         learn:['pip install psycopg2 or sqlite3 built-in','Connection object and cursor','cursor.execute() for queries','Fetching results: fetchone(), fetchall()','Closing connections properly'],  practice:['Open connection to SQLite','Run a SELECT from Python'] },
+  { d:48, ph:'coral',  topic:'CRUD via Python',      task:'User CRUD module',      learn:['Parameterized queries (prevent SQL injection)','INSERT with Python variables','UPDATE and DELETE from Python','Wrapping DB calls in functions','Connection pooling basics'],  practice:['Build create_user() function','Build get_user() and delete_user()'] },
+  { d:49, ph:'coral',  topic:'ORM basics',           task:'Django ORM queries',    learn:['What is an ORM','Model.objects.all()','Model.objects.filter()','Model.objects.get()','Model.save() and Model.delete()'],  practice:['Query all records','Filter with keyword arguments'] },
+  { d:50, ph:'coral',  topic:'Django setup',         task:'Run Django server',     learn:['django-admin startproject','python manage.py startapp','settings.py overview','INSTALLED_APPS','python manage.py runserver'],  practice:['Create a Django project','Register an app'] },
+  { d:51, ph:'coral',  topic:'Django models',        task:'User model',            learn:['models.py and field types','CharField, IntegerField, DateTimeField','makemigrations & migrate','Admin registration','__str__ on model'],  practice:['Define User model','Run migrations and check DB'] },
+  { d:52, ph:'coral',  topic:'Django views',         task:'List endpoint',         learn:['Function-based views','HttpRequest and HttpResponse','JsonResponse for APIs','URL routing in urls.py','View parameters from URL'],  practice:['Build a view that returns JSON list','Wire URL to view'] },
+  { d:53, ph:'coral',  topic:'Django CRUD',          task:'Full user system',      learn:['Create: save() from POST data','Read: get() and filter()','Update: retrieve, modify, save','Delete: object.delete()','Returning proper status codes'],  practice:['Complete CRUD API in Django','Test all endpoints'] },
+  { d:54, ph:'coral',  topic:'Flask + DB integration',task:'Flask User API',       learn:['Connect Flask route to DB','Use psycopg2 or SQLite in route','Return DB data as JSON','Error handling in routes','Environment variables for DB config'],  practice:['GET /users reads from DB','POST /users inserts to DB'] },
+
+  // PHASE 5 — Projects (teal)
+  { d:55, ph:'teal',   topic:'Analytics queries',    task:'Sales report',          learn:['Revenue by time period','Top N queries with window functions','Trend analysis with LAG()','Combining aggregates and JOINs','Exporting query results to Python'],  practice:['Write monthly revenue query','Build a top-10 customers report'] },
+  { d:56, ph:'teal',   topic:'Final project',        task:'Full user + analytics system', learn:['End-to-end system design','REST API with Django or Flask','Database schema with 3+ tables','Analytics endpoint returning aggregates','Clean code and project structure'],  practice:['Build complete user system','Add a /report analytics endpoint'] },
+];
+
+let completed = [];
+let currentFilter = 'all';
+let modalDayNum = null;
+
+function load() {
+  try { completed = JSON.parse(localStorage.getItem('rm56') || '[]'); } catch(e) { completed = []; }
+}
+
+function save() {
+  try { localStorage.setItem('rm56', JSON.stringify(completed)); } catch(e) {}
+}
+
+function toggleDay(d) {
+  const idx = completed.indexOf(d);
+  if (idx === -1) completed.push(d);
+  else completed.splice(idx, 1);
+  save();
+  updateStats();
+  updateCards();
+  if (modalDayNum === d) updateModalBtn(d);
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  completed = [];
+  save();
+  updateStats();
+  updateCards();
+}
+
+// ── STATS ──
+function getStreak() {
+  // consecutive days from 1
+  let s = 0;
+  for (let i = 1; i <= 56; i++) {
+    if (completed.includes(i)) s++;
+    else break;
+  }
+  return s;
+}
+
+function updateStats() {
+  const done = completed.length;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-left').textContent = 56 - done;
+  document.getElementById('stat-streak').textContent = getStreak();
+  document.getElementById('stat-pct').textContent = Math.round(done / 56 * 100) + '%';
+  document.getElementById('progress-label-right').textContent = done + ' / 56 days';
+  document.getElementById('prog-fill').style.width = (done / 56 * 100) + '%';
+}
+
+// ── FILTER ──
+function filterPhase(ph, el) {
+  currentFilter = ph;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderContent();
+}
+
+// ── RENDER ──
+function renderContent() {
+  const phasesToShow = currentFilter === 'all'
+    ? PHASES
+    : PHASES.filter(p => p.id === currentFilter);
+
+  const container = document.getElementById('content');
+  container.innerHTML = '';
+
+  phasesToShow.forEach(phase => {
+    const phDays = DAYS.filter(d => d.ph === phase.id);
+    const section = document.createElement('div');
+    section.className = 'phase-section';
+
+    // header
+    const header = document.createElement('div');
+    header.className = 'phase-header';
+    header.innerHTML = `
+      <div class="phase-tag" style="background:${phase.tagBg};color:${phase.tagColor}">
+        ${phase.id.toUpperCase()}
+      </div>
+      <span style="font-size:14px;font-weight:700;color:var(--text2)">${phase.label}</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)">${phase.days}</span>
+      <div class="phase-line"></div>
+      <span class="phase-count">${phDays.filter(d=>completed.includes(d.d)).length}/${phDays.length}</span>
+    `;
+    section.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'day-grid';
+
+    phDays.forEach(day => {
+      const isDone = completed.includes(day.d);
+      const card = document.createElement('div');
+      card.className = `day-card ph-${day.ph}${isDone ? ' done' : ''}`;
+      card.id = `card-${day.d}`;
+      card.onclick = () => openModal(day.d);
+      card.innerHTML = `
+        <div class="day-card-top">
+          <span class="day-num">day ${String(day.d).padStart(2,'0')}</span>
+          <div class="day-check">
+            <svg class="check-svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <polyline points="1.5,5 4,7.5 8.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="day-topic">${day.topic}</div>
+        <div class="day-task">${day.task}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+}
+
+function updateCards() {
+  DAYS.forEach(day => {
+    const card = document.getElementById('card-' + day.d);
+    if (!card) return;
+    if (completed.includes(day.d)) card.classList.add('done');
+    else card.classList.remove('done');
+  });
+  // update phase counts
+  document.querySelectorAll('.phase-count').forEach((el, i) => {
+    const phase = (currentFilter === 'all' ? PHASES : PHASES.filter(p => p.id === currentFilter))[i];
+    if (!phase) return;
+    const phDays = DAYS.filter(d => d.ph === phase.id);
+    el.textContent = phDays.filter(d=>completed.includes(d.d)).length + '/' + phDays.length;
+  });
+}
+
+// ── MODAL ──
+function openModal(d) {
+  const day = DAYS.find(x => x.d === d);
+  if (!day) return;
+  modalDayNum = d;
+
+  const ph = PHASES.find(p => p.id === day.ph);
+  document.getElementById('m-daynum').textContent = `day ${String(d).padStart(2,'0')} · ${ph ? ph.label : ''}`;
+  document.getElementById('m-title').textContent = day.topic;
+
+  // accent color for bullet dots
+  const accentColors = { green:'#3dd68c', purple:'#a78bfa', amber:'#f5a623', coral:'#f0673d', teal:'#22d3ee' };
+  const accent = accentColors[day.ph] || '#3dd68c';
+  document.getElementById('modal-box').style.setProperty('--modal-accent', accent);
+
+  // learn list
+  const learnEl = document.getElementById('m-learn');
+  learnEl.innerHTML = day.learn.map(item => `<li>${item}</li>`).join('');
+
+  // practice list
+  const practiceEl = document.getElementById('m-practice');
+  practiceEl.innerHTML = day.practice.map(item => `<li>${item}</li>`).join('');
+
+  document.getElementById('m-task').textContent = day.task;
+  updateModalBtn(d);
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function updateModalBtn(d) {
+  const btn = document.getElementById('m-toggle-btn');
+  const isDone = completed.includes(d);
+  if (isDone) {
+    btn.textContent = '✓ mark incomplete';
+    btn.className = 'btn btn-undo';
+  } else {
+    btn.textContent = 'mark complete ✓';
+    btn.className = 'btn btn-primary';
+  }
+}
+
+function toggleFromModal() {
+  if (modalDayNum !== null) toggleDay(modalDayNum);
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  modalDayNum = null;
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// ── BOOT ──
+load();
+updateStats();
+renderContent();
+</script>
+</body>
+</html>
